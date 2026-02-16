@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Face Recognition App</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Face Recognition 🔍</h1>
+
+    <div class="camera-box">
+      <video id="camera" autoplay playsinline></video>
+    </div>
+
+    <div class="status">
+      <span class="badge" id="recognition-badge">Unknown</span>
+    </div>
+
+    <div class="controls">
+      <button class="btn" onclick="captureFace()">Capture Face</button>
+      <button class="btn" onclick="trainModel()">Train Model</button>
+    </div>
+  </div>
+
+  <script>
+    const badge = document.getElementById('recognition-badge');
+
+    // Example: dynamically update badge
+    function updateBadge(name) {
+      badge.textContent = name;
+      if(name.toLowerCase() === "unknown") {
+        badge.style.background = "linear-gradient(45deg, #ff6b6b, #f06595)";
+      } else {
+        badge.style.background = "linear-gradient(45deg, #38d39f, #00b894)";
+      }
+      badge.classList.add('animate');
+      setTimeout(() => badge.classList.remove('animate'), 500);
+    }
+
+    // Dummy functions for demo
+    function captureFace() {
+      updateBadge("Samruddhi");
+    }
+    function trainModel() {
+      alert("Model training started!");
+    }
+
+    // Start camera
+    const video = document.getElementById('camera');
+    navigator.mediaDevices.getUserMedia({video: true})
+      .then(stream => video.srcObject = stream)
+      .catch(err => console.error(err));
+  </script>
+</body>
+</html>
